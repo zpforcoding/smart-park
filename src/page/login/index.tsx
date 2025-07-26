@@ -4,6 +4,8 @@ import lgbg from "../../assets/lgbg.jpg"
 import "./index.scss"
 import { Button, Checkbox, Form, Input } from "antd"
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
+import http from "../../utils/http"
+import { useEffect } from "react"
 
 function Login() {
     const [form] = Form.useForm()
@@ -14,6 +16,19 @@ function Login() {
             console.log(err)
         })
     }
+    useEffect(() => {
+        http({
+            method: "post",
+            url: "/login",
+            data: {
+                username: "赵铁柱",
+                password: 123456
+            }
+        }).then((res) => {
+            console.log("请求结果是: ", res)
+        })
+    }, [])
+
     return <div className="login" style={{backgroundImage: `url(${bg})`}}>
             <div className="lgbg" style={{backgroundImage: `url(${lgbg})`}}>
                 <div className="part">
