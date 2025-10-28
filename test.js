@@ -1,3 +1,3 @@
-let str = '1'
+let str = '2'
 
 console.log(str)
